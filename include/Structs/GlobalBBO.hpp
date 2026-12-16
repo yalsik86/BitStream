@@ -1,13 +1,15 @@
 #pragma once
-#include <string>
+#include <array>
 #include <limits>
 
-struct GlobalBBO {
-    double bestBid = -1.0;
-    std::string bestBidEx;
-    double bestBidSize = 0.0;
+#include "Enums/ExchangeId.hpp"
 
-    double bestAsk = std::numeric_limits<double>::max();
-    std::string bestAskEx;
-    double bestAskSize = 0.0;
+struct GlobalBBO {
+    double bestBid{-1.0};
+    ExchangeId bestBidExchangeId{ExchangeId::Count};
+    double bestBidSize{};
+
+    double bestAsk{std::numeric_limits<double>::max()};
+    ExchangeId bestAskExchangeId{ExchangeId::Count};
+    double bestAskSize{};
 };

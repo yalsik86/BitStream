@@ -39,7 +39,7 @@ void KrakenFeed::connect() {
         {"method", "subscribe"},
         {"params", {
             {"channel", "ticker"},
-            {"symbol", {"BTC/USD"}}
+            {"symbol", {"BTC/USDT"}}
         }}
     };
 
@@ -98,11 +98,13 @@ std::optional<ExchangeUpdate> KrakenFeed::parseRaw(const std::string& raw) {
         return std::nullopt;
     }
 
-    const auto& data = j["data"][0];
+    const auto& data = j["data"][0]; // TODO: check if get_ref is needed for performance
 
     ExchangeUpdate update;
-    update.exchange = "Kraken";
-    update.symbol = data["symbol"];
+    update.exchangeId = ExchangeId::Kraken;
+
+    const auto& symbol = data["symbol"].get_ref<const std::string&>();
+    StringUtils::assignStringToArray(update.symbol, symbol);
 
     update.bidPrice = data["bid"].get<double>();
     update.bidSize = data["bid_qty"].get<double>();
